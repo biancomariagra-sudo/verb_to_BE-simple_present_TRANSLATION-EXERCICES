@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Lesson 1 - Prof. Maria Grazia Bianco</title>
+    <!-- Font: Arial 14pt as requested -->
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #11111b;
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-yellow: #ffff00;
+            --text-color: #ffffff;
+            --font-size: 14pt;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            font-size: var(--font-size);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* Layout Structure */
+        #app-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid var(--neon-pink);
+            box-shadow: 0 0 15px var(--neon-pink);
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px var(--neon-cyan);
+            margin: 0;
+        }
+
+        .prof-signature {
+            color: var(--neon-yellow);
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .location-tag {
+            font-size: 0.9rem;
+            color: var(--neon-cyan);
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            border-radius: 5px;
+        }
+
+        nav button:hover, nav button.active {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-card {
+            background: rgba(17, 17, 27, 0.95);
+            border: 1px solid var(--neon-pink);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.2);
+            margin-bottom: 40px;
+        }
+
+        img.hero-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid var(--neon-cyan);
+        }
+
+        /* Theory Styles */
+        .theory-box {
+            border-left: 4px solid var(--neon-cyan);
+            padding-left: 20px;
+            margin: 20px 0;
+        }
+
+        /* Exercise Styles */
+        .exercise-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        input[type="text"] {
+            background: #222;
+            border: 1px solid var(--neon-cyan);
+            color: #fff;
+            padding: 8px;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 400px;
+            outline: none;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* Inline input for gap-fill */
+        .gap-fill input[type="text"] {
+            display: inline-block;
+            width: 150px;
+            margin-top: 0;
+        }
+
+        input[type="text"]:focus {
+            box-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        .btn-check {
+            background: var(--neon-pink);
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .btn-check:hover {
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        .solution-text {
+            color: var(--neon-yellow);
+            display: none;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid #333;
+            margin-top: 50px;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            nav button {
+                flex: 1 1 40%;
+                font-size: 10pt;
+            }
+            #app-container { padding: 10px; }
+            * { font-size: 13pt; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <header>
+        <h1>⚡ English Master Class ⚡</h1>
+        <span class="prof-signature">site conçu par prof. MARIA GRAZIA BIANCO</span>
+        <span class="location-tag">Valledoria (SS)</span>
+    </header>
+
+    <nav id="main-nav">
+        <button onclick="showPage('home')" class="active">🏠 Home</button>
+        <button onclick="showPage('theory')">📚 Theory</button>
+        <button onclick="showPage('ex1')">Ex 1</button>
+        <button onclick="showPage('ex2')">Ex 2</button>
+        <button onclick="showPage('ex3')">Ex 3</button>
+        <button onclick="showPage('ex4')">Ex 4</button>
+        <button onclick="showPage('ex5')">Ex 5</button>
+        <button onclick="showPage('ex6')">Ex 6</button>
+        <button onclick="showPage('ex7')">Translation</button>
+        <button onclick="showPage('closing')">🏁 Finish</button>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+        <div class="content-card">
+            <img src="https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?auto=format&fit=crop&q=80&w=800" alt="London Cyberpunk" class="hero-img">
+            <h2 style="color: var(--neon-pink);">Welcome to Unit 1! 🚀</h2>
+            <p>Ready to upgrade your English skills? We are diving into the foundations of the English language: <b>Verb To Be</b> and <b>Present Simple</b>.</p>
+            <p>Navigate through the exercises to test your knowledge. Everything you need is right here. Stay focused, work hard, and enjoy the neon vibe.</p>
+            <p><i>"Success is the sum of small efforts, repeated day in and day out."</i></p>
+        </div>
+    </section>
+
+    <!-- THEORY PAGE -->
+    <section id="theory" class="page">
+        <div class="content-card">
+            <h2 style="color: var(--neon-cyan);">📖 Theory Hub</h2>
+            <div class="theory-box">
+                <h3 style="color: var(--neon-pink);">1. Verb TO BE</h3>
+                <p><b>Affirmative:</b> I am, You are, He/She/It is, We are, You are, They are.</p>
+                <p><b>Negative:</b> I'm not, You aren't, He/She/It isn't, We aren't, You aren't, They aren't.</p>
+                <p><b>Interrogative:</b> Am I? Are you? Is he/she/it? Are we? Are you? Are they?</p>
+            </div>
+            <div class="theory-box">
+                <h3 style="color: var(--neon-pink);">2. Present Simple</h3>
+                <p>Used for habits and general truths.</p>
+                <p><b>He/She/It:</b> Add -s (e.g., He lives, She works).</p>
+                <p><b>Negative:</b> I don't work / He doesn't work.</p>
+                <p><b>Question:</b> Do you work? / Does he work?</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&q=80&w=800" class="hero-img" alt="London Eye">
+        </div>
+    </section>
+
+    <!-- EXERCISES SECTIONS (1 to 7) -->
+    <section id="ex1" class="page">
+        <div class="content-card">
+            <h2 style="color: var(--neon-pink);">Exercise 1 - TO BE (Affirmative) 💎</h2>
+            <p>Complete with: <b>am / are / is</b></p>
+            <div id="quiz-1" class="gap-fill"></div>
+            <button class="btn-check" onclick="checkQuiz(1)">Show Solution</button>
+        </div>
+    </section>
+
+    <section id="ex2" class="page">
+        <div class="content-card">
+            <h2 style="color: var(--neon-pink);">Exercise 2 - TO BE (Negative) ❄️</h2>
+            <p>Complete with: <b>'m not / aren't / isn't</b></p>
+            <div id="quiz-2" class="gap-fill"></div>
+            <button class="btn-check" onclick="checkQuiz(2)">Show Solution</button>
+        </div>
+    </section>
+
+    <section id="ex3" class="page">
+        <div class="content-card">
+            <h2 style="color: var(--neon-pink);">Exercise 3 - TO BE (Interrogative) ❓</h2>
+            <p>Complete with: <b>Am / Are / Is</b></p>
+            <div id="quiz-3" class="gap-fill"></div>
+            <button class="btn-check" onclick="checkQuiz(3)">Show Solution</button>
+        </div>
+    </section>
+
+    <section id="ex4" class="page">
+        <div class="content-card">
+            <h2 style="color: var(--neon-pink);">Exercise 4 - Present Simple (Affirmative) 🛠️</h2>
+            <p>Complete with: <b>live/lives, work/works, love/loves, like/likes</b></p>
+            <div id="quiz-4" class="gap-fill"></div>
+            <button class="btn-check" onclick="checkQuiz(4)">Show Solution</button>
+        </div>
+    </section>
+
+    <section id="ex5" class="page">
+        <div class="content-card">
+            <h2 style="color: var(--neon-pink);">Exercise 5 - Present Simple (Interrogative) 🔍</h2>
+            <p>Complete with: <b>Do / Does</b></p>
+            <div id="quiz-5" class="gap-fill"></div>
+            <button class="btn-check" onclick="checkQuiz(5)">Show Solution</button>
+        </div>
+    </section>
+
+    <section id="ex6" class="page">
+        <div class="content-card">
+            <h2 style="color: var(--neon-pink);">Exercise 6 - Present Simple (Negative) 🚫</h2>
+            <p>Complete with: <b>don't / doesn't</b></p>
+            <div id="quiz-6" class="gap-fill"></div>
+            <button class="btn-check" onclick="checkQuiz(6)">Show Solution</button>
+        </div>
+    </section>
+
+    <section id="ex7" class="page">
+        <div class="content-card">
+            <h2 style="color: var(--neon-pink);">Exercise 7 - Translation 🌍</h2>
+            <p>Translate the following sentences into English:</p>
+            <div id="quiz-7"></div>
+            <button class="btn-check" onclick="checkQuiz(7)">Show Solutions</button>
+        </div>
+    </section>
+
+    <!-- CLOSING PAGE -->
+    <section id="closing" class="page">
+        <div class="content-card" style="text-align: center;">
+            <h2 style="color: var(--neon-cyan);">Mission Complete! 🏆</h2>
+            <img src="https://images.unsplash.com/photo-1477346611705-65d1883cee1e?auto=format&fit=crop&q=80&w=800" class="hero-img" alt="Cityscape">
+            <p>You have successfully completed all the exercises for Lesson 1.</p>
+            <p>Great job staying consistent. Keep up the momentum for Lesson 2!</p>
+            <p style="font-size: 1.5rem; color: var(--neon-pink);">Goodbye and see you soon!</p>
+            <span class="prof-signature">site conçu par prof. MARIA GRAZIA BIANCO</span>
+            <span class="location-tag">Valledoria (SS)</span>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 - <span style="color: var(--neon-cyan);">Cyberpunk English Lab</span></p>
+        <p class="prof-signature">site conçu par prof. MARIA GRAZIA BIANCO</p>
+        <p class="location-tag">Valledoria (SS)</p>
+    </footer>
+</div>
+
+<script>
+    const data = {
+        1: {
+            questions: [
+                "I ___ Maria.", "You ___ my friend.", "He ___ a teacher.", "She ___ Italian.", "It ___ a dog.",
+                "We ___ students.", "You ___ happy.", "They ___ in class.", "I ___ from Italy.", "You ___ in Valledoria.",
+                "He ___ my brother.", "She ___ my sister.", "It ___ a book.", "We ___ in a lesson.", "You ___ on time.",
+                "They ___ at home.", "I ___ fine.", "You ___ ready.", "He ___ here.", "She ___ my colleague."
+            ],
+            answers: ["am", "are", "is", "is", "is", "are", "are", "are", "am", "are", "is", "is", "is", "are", "are", "are", "am", "are", "is", "is"]
+        },
+        2: {
+            questions: [
+                "I ___ tired.", "You ___ late.", "He ___ a doctor.", "She ___ from London.", "It ___ a cat.",
+                "We ___ at school.", "You ___ sad.", "They ___ at work.", "I ___ Italian.", "You ___ in London.",
+                "He ___ my friend.", "She ___ hungry.", "It ___ a pencil.", "We ___ in Rome.", "You ___ late.",
+                "They ___ here.", "I ___ cold.", "You ___ right.", "He ___ at the gym.", "She ___ at the cinema."
+            ],
+            answers: ["'m not", "aren't", "isn't", "isn't", "isn't", "aren't", "aren't", "aren't", "'m not", "aren't", "isn't", "isn't", "isn't", "aren't", "aren't", "aren't", "'m not", "aren't", "isn't", "isn't"]
+        },
+        3: {
+            questions: [
+                "___ I late?", "___ you ready?", "___ he Italian?", "___ she a student?", "___ it a dog?",
+                "___ we in class?", "___ you happy?", "___ they from Rome?", "___ I right?", "___ you in Valledoria?",
+                "___ he your brother?", "___ she your friend?", "___ it a book?", "___ we in London?", "___ you on time?",
+                "___ they at home?", "___ I tired?", "___ you hungry?", "___ he here?", "___ she a teacher?"
+            ],
+            answers: ["Am", "Are", "Is", "Is", "Is", "Are", "Are", "Are", "Am", "Are", "Is", "Is", "Is", "Are", "Are", "Are", "Am", "Are", "Is", "Is"]
+        },
+        4: {
+            questions: [
+                "I ___ (live) in Italy.", "You ___ (live) in Rome.", "He ___ (live) in London.", "She ___ (live) in Sassari.", "I ___ (work) in a school.",
+                "You ___ (work) in a hotel.", "He ___ (work) in an office.", "She ___ (work) in a restaurant.", "I ___ (love) music.", "You ___ (love) dogs.",
+                "He ___ (love) pizza.", "She ___ (love) her job.", "I ___ (like) coffee.", "You ___ (like) pizza.", "He ___ (like) English.",
+                "She ___ (like) books.", "We ___ (live) in Valledoria.", "They ___ (work) in a shop.", "We ___ (love) Italian food.", "They ___ (like) football."
+            ],
+            answers: ["live", "live", "lives", "lives", "work", "work", "works", "works", "love", "love", "loves", "loves", "like", "like", "likes", "likes", "live", "work", "love", "like"]
+        },
+        5: {
+            questions: [
+                "___ you live in Italy?", "___ you live in Valledoria?", "___ he work in a hotel?", "___ she work in a restaurant?", "___ they live in Rome?",
+                "___ we work in an office?", "___ he love pizza?", "___ she love her job?", "___ you like coffee?", "___ he like English?",
+                "___ she like books?", "___ they like football?", "___ you love music?", "___ he live in London?", "___ she live in Sassari?",
+                "___ you work in a school?", "___ they work in a shop?", "___ you like pizza?", "___ he like books?", "___ she like coffee?"
+            ],
+            answers: ["Do", "Do", "Does", "Does", "Do", "Do", "Does", "Does", "Do", "Does", "Does", "Do", "Do", "Does", "Does", "Do", "Do", "Do", "Does", "Does"]
+        },
+        6: {
+            questions: [
+                "I ___ live in London.", "You ___ live in Rome.", "He ___ live in Italy.", "She ___ live in Valledoria.", "I ___ work in a restaurant.",
+                "You ___ work in a school.", "He ___ work in a hotel.", "She ___ work in an office.", "I ___ like coffee.", "You ___ like football.",
+                "He ___ like English.", "She ___ like books.", "I ___ love pizza.", "You ___ love dogs.", "He ___ love his job.",
+                "She ___ love music.", "We ___ live in a city.", "They ___ work in an office.", "We ___ like pizza.", "They ___ love music."
+            ],
+            answers: ["don't", "don't", "doesn't", "doesn't", "don't", "don't", "doesn't", "doesn't", "don't", "don't", "doesn't", "doesn't", "don't", "don't", "doesn't", "doesn't", "don't", "don't", "don't", "don't"]
+        },
+        7: {
+            questions: [
+                "1. Io sono Maria.", "2. Tu sei Luca.", "3. Lui è un insegnante.", "4. Lei è una studentessa.", "5. Io non sono stanco.",
+                "6. Tu non sei in ritardo.", "7. Lui non è a casa.", "8. Lei non è qui.", "9. Sono in classe?", "10. Sei pronto?",
+                "11. Lui è il tuo amico?", "12. Lei è italiana?", "13. Io vivo in Italia.", "14. Tu vivi a Roma.", "15. Lui vive a Londra.",
+                "16. Lei vive a Sassari.", "17. Io lavoro in una scuola.", "18. Tu lavori in un hotel.", "19. Lui lavora in un ufficio.", "20. Lei lavora in un ristorante.",
+                "21. Io amo la musica.", "22. Tu ami i cani.", "23. Lui ama la pizza.", "24. Lei ama il suo lavoro.", "25. Mi piace il caffè.",
+                "26. Ti piace la pizza.", "27. A lui piace l'inglese.", "28. A lei piacciono i libri.", "29. Vivi in Italia?", "30. Vivi a Valledoria?",
+                "31. Lui lavora in un hotel?", "32. Lei lavora in un ristorante?", "33. Loro vivono a Roma?", "34. Lavoriamo in un ufficio?", "35. Lui ama la pizza?",
+                "36. Lei ama il suo lavoro?", "37. Ti piace il caffè?", "38. A lui piace l'inglese?", "39. Io non vivo a Londra.", "40. Tu non vivi a Roma.",
+                "41. Lui non vive in Italia.", "42. Noi non lavoriamo in un hotel.", "43. Io sono un insegnante.", "44. Tu sei una studentessa.", "45. Lui è in classe.",
+                "46. Lei è a casa.", "47. Noi siamo pronti.", "48. Voi siete qui.", "49. Loro sono felici.", "50. Io sono a Valledoria."
+            ],
+            answers: [
+                "I am Maria.", "You are Luca.", "He is a teacher.", "She is a student.", "I'm not tired.",
+                "You aren't late.", "He isn't at home.", "She isn't here.", "Am I in class?", "Are you ready?",
+                "Is he your friend?", "Is she Italian?", "I live in Italy.", "You live in Rome.", "He lives in London.",
+                "She lives in Sassari.", "I work in a school.", "You work in a hotel.", "He works in an office.", "She works in a restaurant.",
+                "I love music.", "You love dogs.", "He loves pizza.", "She loves her job.", "I like coffee.",
+                "You like pizza.", "He likes English.", "She likes books.", "Do you live in Italy?", "Do you live in Valledoria?",
+                "Does he work in a hotel?", "Does she work in a restaurant?", "Do they live in Rome?", "Do we work in an office?", "Does he love pizza?",
+                "Does she love her job?", "Do you like coffee?", "Does he like English?", "I don't live in London.", "You don't live in Rome.",
+                "He doesn't live in Italy.", "We don't work in a hotel.", "I am a teacher.", "You are a student.", "He is in class.",
+                "She is at home.", "We are ready.", "You are here.", "They are happy.", "I am at Valledoria."
+            ]
+        }
+    };
+
+    function generateQuizzes() {
+        for (let i = 1; i <= 7; i++) {
+            const container = document.getElementById(`quiz-${i}`);
+            data[i].questions.forEach((q, index) => {
+                const div = document.createElement('div');
+                div.className = 'exercise-item';
+                
+                let html = '';
+                if (i === 7) {
+                    html = `<label>${q}</label><input type="text" id="q${i}-${index}" placeholder="Write the English translation here...">`;
+                } else {
+                    html = `<label>${index + 1}. ${q.replace('___', `<input type="text" id="q${i}-${index}" placeholder="...">`)}</label>`;
+                }
+                
+                html += `<div id="sol${i}-${index}" class="solution-text">Solution: ${data[i].answers[index]}</div>`;
+                div.innerHTML = html;
+                container.appendChild(div);
+            });
+        }
+    }
+
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        const activeBtn = Array.from(document.querySelectorAll('nav button')).find(b => {
+             const txt = b.innerText.toLowerCase();
+             if (pageId === 'ex7') return txt.includes('translation');
+             return txt.includes(pageId);
+        });
+        if (activeBtn) activeBtn.classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function checkQuiz(quizId) {
+        const solutions = document.querySelectorAll(`#quiz-${quizId} .solution-text`);
+        solutions.forEach(s => s.style.display = 'block');
+    }
+
+    window.onload = generateQuizzes;
+</script>
+</body>
+</html>
